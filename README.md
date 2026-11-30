@@ -1,16 +1,16 @@
 # 作品集 · 雷啟春
 
-纯静态单页作品集：一个智能眼镜设计项目 + 30 多件产品建模与渲染练习。
+纯静态单页作品集：两个完整项目（睑御 BLEPHARO-GUARD / 轻量化 AI 眼镜）+ 30 多件产品建模与渲染练习。
 没有构建步骤、没有依赖、没有外部字体和 CDN，推到 GitHub Pages 就能用。
 
 ```
 portfolio/
-├─ index.html              # 页面结构：首屏 / 项目 / 渲染 / 建模 / 关于
+├─ index.html              # 页面结构：首屏 / 项目一 / 项目二 / 渲染 / 建模 / 关于
 ├─ assets/
 │  ├─ css/style.css        # 全部样式
 │  ├─ js/works.js          # ★ 作品数据：名字、分类、说明、白模对照
 │  ├─ js/app.js            # 交互：筛选、大图查看、滚动出现
-│  ├─ img/                 # 48 组图，每组 800px + 1600px 两档 WebP
+│  ├─ img/                 # 72 组图，每组 800px + 1600px 两档 WebP
 │  ├─ og.jpg               # 微信/领英等分享预览图
 │  └─ favicon.svg
 ├─ 工具/                   # 换图、重做分享图的小脚本（Python + Pillow）
@@ -76,7 +76,7 @@ git push -u origin main
 
 分类显示名在 `CATS`；白模→渲染对照在 `PAIRS`；14 件白模列表在 `CLAY`。
 
-### 项目案例（首屏以下的整段「01 项目」）
+### 项目案例（「01 项目」AI 眼镜 与「02 睑御」）
 
 直接在 `index.html` 里改，每个阶段是一块 `<div class="stage">`：
 
@@ -91,9 +91,10 @@ git push -u origin main
 
 ### 产品展板
 
-项目最后一节「05 展板」用的是 `assets/img/proj-board-1600.webp`，
-原图是根目录的 `产品展板.jpg`（9933×12862，CMYK + Japan Color 2001 Coated 配置文件），脚本会按内嵌 ICC 转成 sRGB 再缩放；直接 `convert("RGB")` 会发绿。
-换新版面时替换这张 jpg 再跑一次 `build_assets.py` 即可。
+AI 眼镜项目最后一节「05 展板」用的是 `assets/img/proj-board-1600.webp`；
+睑御项目用的是 `ble-board-p1/p2/p3-1600.webp`，原图在 `大骨瓣手术辅助装置/展板成稿/`。
+原图是 A2（2480×3508 / 150DPI），已按 webp 压到 1600 宽。AI 眼镜那张原图是 CMYK + Japan Color 2001 Coated，
+脚本会按内嵌 ICC 转成 sRGB 再缩放，直接 `convert("RGB")` 会发绿。
 
 ### 加图 / 换图
 

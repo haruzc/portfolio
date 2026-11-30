@@ -238,7 +238,13 @@
       const img = fig.querySelector("img");
       if (!img) return;
       const full = img.currentSrc.replace("-800.webp", "-1600.webp");
-      openLightbox([{ src: full, name: img.alt, alt: img.alt }], 0);
+      openLightbox([{
+        src: full,
+        name: img.dataset.title || img.alt,
+        alt: img.alt,
+        desc: img.dataset.desc || "",
+        tags: img.dataset.tags ? img.dataset.tags.split("|") : [],
+      }], 0);
     }
   });
 

@@ -23,7 +23,7 @@ SKIP_DIRS = {".git"}
 REPO = sys.argv[1] if len(sys.argv) > 1 else "haruzc/portfolio"
 API = "https://api.github.com"
 BRANCH = "main"
-COMMIT_MSG = "更新作品集内容"
+COMMIT_MSG = "新增睑御 BLEPHARO-GUARD 项目"
 
 
 class CREDENTIAL(ctypes.Structure):
