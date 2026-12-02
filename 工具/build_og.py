@@ -47,7 +47,7 @@ d.text((pad, 474), "251009010226@st.sdju.edu.cn   ·   198 4148 3039", font=f_te
 d.text((pad, 518), "LEI QICHUN  ·  INDUSTRIAL DESIGN  ·  SHANGHAI", font=f_mono, fill=light)
 
 # 右侧 2x2 项目图
-thumbs = ["ble-angle", "ble-s5b", "proj-render-2", "hero-scene"]
+thumbs = ["ble-main", "ble-s5b", "proj-render-2", "hero-scene"]
 tw, th, gap = 222, 148, 8
 block_w = tw * 2 + gap
 left = W - pad - block_w

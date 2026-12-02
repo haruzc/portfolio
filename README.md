@@ -10,7 +10,7 @@ portfolio/
 │  ├─ css/style.css        # 全部样式
 │  ├─ js/works.js          # ★ 作品数据：名字、分类、说明、白模对照
 │  ├─ js/app.js            # 交互：筛选、大图查看、滚动出现
-│  ├─ img/                 # 72 组图，每组 800px + 1600px 两档 WebP
+│  ├─ img/                 # 84 组图，每组 800px + 1600px 两档 WebP
 │  ├─ og.jpg               # 微信/领英等分享预览图
 │  └─ favicon.svg
 ├─ 工具/                   # 换图、重做分享图的小脚本（Python + Pillow）
