@@ -67,6 +67,7 @@ ul, ol { list-style: none; }
 .chapter,
 .band-dark,
 .toc { scroll-margin-top: 70px; }
+.band-dark { scroll-margin-top: 0; }
 
 .tiny {
   font-size: 10px;
