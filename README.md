@@ -6,12 +6,12 @@
 
 ```
 portfolio/
-├─ index.html              # 页面结构：封面 / 目录 / 项目一 / 项目二 / 渲染 / 建模 / 关于
+├─ index.html              # 页面结构：封面 / 项目一 / 项目二 / 渲染 / 建模 / 关于
 ├─ assets/
 │  ├─ css/style.css        # 全部样式（排版系统、网格、暗场、灯箱）
 │  ├─ js/works.js          # ★ 作品数据：名字、分类、说明、白模对照
 │  ├─ js/app.js            # 交互：筛选、大图查看、滚动出现、章节指示
-│  ├─ fonts/               # Inter Tight（自托管，仅拉丁字符，44 KB）
+│  ├─ fonts/               # 思源宋体 Light + 思源黑体 + Inter Tight（自托管子集）
 │  ├─ img/                 # 84 组图，每组 800px + 1600px 两档 WebP
 │  ├─ og.jpg               # 微信/领英等分享预览图
 │  └─ favicon.svg
