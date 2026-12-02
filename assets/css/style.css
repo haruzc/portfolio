@@ -836,7 +836,7 @@ ul, ol { list-style: none; }
   margin-top: clamp(56px, 8vw, 120px);
   border-left: 1px solid var(--accent);
   padding-left: clamp(20px, 3vw, 44px);
-  max-width: 26ch;
+  max-width: min(100%, 660px);
 }
 .pull p {
   font-size: clamp(21px, 2.7vw, 40px);
