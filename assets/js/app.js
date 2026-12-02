@@ -1,5 +1,5 @@
 /* =====================================================================
-   交互：作品网格 / 筛选 / 白模对照 / 大图查看
+   交互：作品网格 / 筛选 / 白模对照 / 大图查看 / 滚动进度
    数据来自 works.js（SITE、WORKS、CATS、PAIRS、CLAY）
    ===================================================================== */
 (function () {
@@ -8,6 +8,7 @@
   const src = (slug, size = 800) => `assets/img/${slug}-${size}.webp`;
   const srcset = (slug) => `${src(slug, 800)} 800w, ${src(slug, 1600)} 1600w`;
   const catLabel = (id) => (CATS.find((c) => c.id === id) || {}).label || "";
+  const pad2 = (n) => String(n).padStart(2, "0");
 
   function markLoaded(el) {
     if (el.complete && el.naturalWidth) el.classList.add("is-loaded");
@@ -21,12 +22,14 @@
         <span class="card-media">
           <img alt="${w.name}（${w.en}）" loading="lazy" decoding="async"
                src="${src(w.slug)}" srcset="${srcset(w.slug)}"
-               sizes="(max-width: 680px) 46vw, (max-width: 1100px) 30vw, 23vw"
+               sizes="(max-width: 900px) 100vw, (max-width: 1180px) 48vw, 31vw"
                width="800" height="600">
           <span class="card-hint" aria-hidden="true">↗</span>
         </span>
         <span class="card-meta">
+          <span class="card-idx">${pad2(index + 1)}</span>
           <span class="card-name">${w.name}</span>
+          <span class="card-en">${w.en}</span>
         </span>
       </button>`;
   }
@@ -48,6 +51,7 @@
   function renderGrid() {
     const grid = document.getElementById("workGrid");
     const empty = document.getElementById("gridEmpty");
+    const count = document.getElementById("workCount");
     if (!grid) return;
 
     visibleWorks = WORKS.filter((w) => activeCat === "all" || w.cat === activeCat);
@@ -57,6 +61,7 @@
       .join("");
     grid.querySelectorAll("img").forEach(markLoaded);
     if (empty) empty.hidden = visibleWorks.length > 0;
+    if (count) count.textContent = pad2(visibleWorks.length);
     revealIn(grid);
   }
 
@@ -69,12 +74,12 @@
       <article class="pair" data-reveal>
         <div class="pair-media">
           <figure class="pair-item">
-            <img src="${src(p.clay)}" srcset="${srcset(p.clay)}" sizes="(max-width: 860px) 46vw, 24vw"
+            <img src="${src(p.clay)}" srcset="${srcset(p.clay)}" sizes="(max-width: 900px) 46vw, 22vw"
                  alt="${p.name}白模" loading="lazy" decoding="async">
             <figcaption>白模</figcaption>
           </figure>
           <figure class="pair-item">
-            <img src="${src(p.render)}" srcset="${srcset(p.render)}" sizes="(max-width: 860px) 46vw, 24vw"
+            <img src="${src(p.render)}" srcset="${srcset(p.render)}" sizes="(max-width: 900px) 46vw, 22vw"
                  alt="${p.name}渲染图" loading="lazy" decoding="async">
             <figcaption>渲染</figcaption>
           </figure>
@@ -93,7 +98,7 @@
     grid.innerHTML = CLAY.map(
       (c) => `
       <figure class="clay" data-reveal>
-        <img src="${src(c.slug)}" srcset="${srcset(c.slug)}" sizes="(max-width: 680px) 30vw, 13vw"
+        <img src="${src(c.slug)}" srcset="${srcset(c.slug)}" sizes="(max-width: 560px) 30vw, (max-width: 1180px) 18vw, 13vw"
              alt="${c.name}白模" loading="lazy" decoding="async">
         <figcaption>${c.name}</figcaption>
       </figure>`
@@ -129,9 +134,10 @@
     lb.title.textContent = item.name || "";
     lb.en.textContent = item.en || "";
     lb.desc.textContent = item.desc || "";
+    lb.desc.hidden = !item.desc;
     lb.tags.innerHTML = (item.tags || []).map((t) => `<li>${t}</li>`).join("");
     lb.count.textContent = total > 1
-      ? `${String(pos + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`
+      ? `${pad2(pos + 1)} / ${pad2(total)}`
       : "";
     lb.prev.disabled = pos === 0;
     lb.next.disabled = pos === total - 1;
@@ -142,7 +148,7 @@
   }
 
   function setBackgroundInert(on) {
-    ["header.site-head", "main", "footer.site-foot", ".skip"].forEach((sel) => {
+    ["header.site-head", "main", "footer.site-foot", ".skip", ".progress", ".pager"].forEach((sel) => {
       const el = document.querySelector(sel);
       if (!el) return;
       if (on) el.setAttribute("inert", "");
@@ -175,7 +181,7 @@
 
   function workToItem(w) {
     return {
-      src: src(w.slug, 800),
+      src: src(w.slug, 1600),
       srcFull: src(w.slug, 1600),
       name: w.name,
       en: w.en,
@@ -233,11 +239,12 @@
       return;
     }
     // 项目区图片：单张查看
-    const fig = e.target.closest(".fg");
+    const fig = e.target.closest(".fig");
     if (fig) {
       const img = fig.querySelector("img");
       if (!img) return;
-      const full = img.currentSrc.replace("-800.webp", "-1600.webp");
+      const cur = img.currentSrc || img.src;
+      const full = cur.replace("-800.webp", "-1600.webp");
       openLightbox([{
         src: full,
         name: img.dataset.title || img.alt,
@@ -279,19 +286,66 @@
             io.unobserve(entry.target);
           });
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
       );
     }
     root.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => io.observe(el));
   }
 
-  /* ---------- 顶栏 ---------- */
-  function wireHeader() {
+  /* ---------- 顶栏 / 进度 / 章节指示 ---------- */
+  function wireScroll() {
     const head = document.getElementById("siteHead");
-    if (!head) return;
-    const onScroll = () => head.classList.toggle("is-stuck", window.scrollY > 6);
+    const bar = document.getElementById("progressBar");
+    const pagerNow = document.getElementById("pagerNow");
+
+    const sections = [
+      { el: document.querySelector(".cover"), no: "00" },
+      { el: document.getElementById("project"), no: "01" },
+      { el: document.getElementById("blepharo"), no: "02" },
+      { el: document.getElementById("renders"), no: "03" },
+      { el: document.getElementById("modeling"), no: "04" },
+      { el: document.getElementById("about"), no: "05" },
+    ].filter((s) => s.el);
+
+    const navLinks = [...document.querySelectorAll("[data-nav]")];
+    const darkBands = [...document.querySelectorAll(".band-dark")];
+
+    const onScroll = () => {
+      if (head) head.classList.toggle("is-stuck", window.scrollY > 6);
+
+      if (head) {
+        const overDark = darkBands.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= 8 && r.bottom >= 62;
+        });
+        head.classList.toggle("is-dark", overDark);
+      }
+
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+      }
+
+      const mid = window.scrollY + window.innerHeight * 0.34;
+      let current = sections[0];
+      sections.forEach((s) => { if (s.el.offsetTop <= mid) current = s; });
+
+      if (pagerNow && current) pagerNow.textContent = current.no;
+
+      const pager = document.querySelector(".pager");
+      const foot = document.querySelector(".site-foot");
+      if (pager && foot) {
+        const nearFoot = foot.getBoundingClientRect().top < window.innerHeight - 40;
+        pager.style.opacity = nearFoot ? "0" : "1";
+      }
+
+      const id = current && current.el.id;
+      navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
 
   function init() {
@@ -301,10 +355,11 @@
     renderClay();
     wireFilters();
     wireLightbox();
-    wireHeader();
+    wireScroll();
     revealIn(document);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
